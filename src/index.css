@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: #1b1b19; color: #f2f0eb; }
+  h1, h2, h3 { font-family: theme('fontFamily.serif'); font-weight: 300; letter-spacing: -0.015em; }
+  :focus-visible { outline: 1.5px solid currentColor; outline-offset: 3px; }
+  img { color: transparent; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .frame { @apply mx-auto w-full max-w-frame px-5 sm:px-8 lg:px-12; }
+  .label { @apply font-sans text-label font-medium uppercase; }
+  .rule { @apply border-t border-ink/15; }
+
+  /* Enlace con subrayado que se dibuja */
+  .link-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size .45s cubic-bezier(.2,.7,.1,1);
+  }
+  .link-line:hover, .link-line:focus-visible, .link-line[aria-current='page'] { background-size: 100% 1px; }
+
+  .btn {
+    @apply inline-flex items-center gap-3 border border-ink px-5 py-3 text-sm font-medium tracking-wide transition-colors duration-300;
+  }
+  .btn-solid { @apply btn bg-ink text-paper hover:bg-ink-soft; }
+  .btn-ghost { @apply btn hover:bg-ink hover:text-paper; }
+  .btn-light { @apply btn border-paper/70 text-paper hover:bg-paper hover:text-ink; }
+
+  .field-label { @apply label mb-2 block text-stone; }
+  .field {
+    @apply w-full rounded-none border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-base text-ink placeholder:text-stone-light transition-colors focus:border-ink focus:outline-none focus:ring-0;
+  }
+  .field[aria-invalid='true'] { @apply border-oxide; }
+  .field-error { @apply mt-2 text-sm text-oxide; }
+
+  /* Aparición sutil al hacer scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s cubic-bezier(.2,.7,.1,1), transform 1s cubic-bezier(.2,.7,.1,1); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* Imagen que se descubre con una cortina */
+  .curtain { position: relative; overflow: hidden; }
+  .curtain::after { content: ''; position: absolute; inset: 0; background: #f2f0eb; transform-origin: top; transition: transform 1.2s cubic-bezier(.7,0,.2,1); }
+  .curtain.is-in::after { transform: scaleY(0); }
+}
